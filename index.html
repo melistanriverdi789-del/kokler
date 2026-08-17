@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Antik Mısır & Kökler | Arkeoloji ve Bilim Platformu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap');
+         body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0B132B;
+            color: #F4F1DE;
+
+        }
+        h1, h2, h3, .antik-font {
+         font-family: 'Cinzel', serif;
+        }
+        .dirt-layer {
+            transition: opacity 0.5s ease;
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-[#0B132B] text-[#F4F1DE] selection:bg-[#D4AF37] selection:text-[#0B132B]">
+
+    <nav class="fixed top-0 left-0 w-full bg-[#0B132B]/95 backdrop-blur-md border-b border-[#D4AF37]/30 z-50 px-6 py-4 flex justify-between items-center">
+
+        <a href="#hero" class="text-xl font-bold tracking-widest text-[#D4AF37] flex items-center gap-2 antik-font hover:opacity-80 transition">
+
+            <span>𓂀</span> KÖKLER
+
+        </a>
+
+        <div class="hidden lg:flex gap-6 text-sm tracking-wide">
+            <a href="#hero" class="hover:text-[#D4AF37] transition">Ana Sayfa</a>
+            <a href="#arkeoloji" class="hover:text-[#D4AF37] transition">Arkeoloji</a>
+            <a href="#antropoloji" class="hover:text-[#D4AF37] transition">Antropoloji</a>
+            <a href="#paleontoloji" class="hover:text-[#D4AF37] transition">Paleontoloji</a>
+            <a href="#evrim" class="hover:text-[#D4AF37] transition">Evrim</a>
+            <a href="#interaktif" class="text-[#D4AF37] font-bold transition">İnteraktif Araçlar</a>
+            <a href="#sorucevap" class="hover:text-[#D4AF37] transition">Soru & Cevap</a>
+            <a href="#roportaj" class="hover:text-[#D4AF37] transition">Röportaj</a>
+
+        </div>
+
+    </nav>
+
+    <section id="hero" class="relative h-screen flex flex-col justify-center items-center text-center px-4 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#1C2541] via-[#0B132B] to-[#0B132B] pt-20">
+
+        <span class="text-5xl text-[#D4AF37] mb-4 animate-pulse">𓋹</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-wider mb-6 text-transparent bg-clip-text bg-gradient-to-r from-[#F4F1DE] via-[#D4AF37] to-[#C84B31]"> 
+            GEÇMİŞİN DERİNLERİNİ KEŞFET
+        </h1>
+
+        <p class="max-w-2xl text-lg text-[#F4F1DE]/80 mb-8 font-light">
+            Arkeoloji, antropoloji, paleontoloji ve evrimin ışığında insanlığın ve doğanın milyonlarca yıllık hikayesi.
+        </p>
+
+        <a href="#interaktif" class="px-8 py-3 bg-[#D4AF37] text-[#0B132B] font-bold rounded shadow-lg hover:bg-[#c19d30] transition duration-300 transform hover:-translate-y-1 antik-font">
+            İnteraktif Alanları Dene
+        </a>
+
+    </section>
+
+    <section id="interaktif" class="py-24 px-8 max-w-6xl mx-auto border-b border-[#D4AF37]/10">
+
+        <span class="text-xs uppercase tracking-widest text-[#D4AF37] block text-center mb-2">Özel Deneyim</span>
+
+        <h2 class="text-3xl font-bold text-center text-[#D4AF37] mb-16 antik-font">İnteraktif Arkeoloji Laboratuvarı</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="bg-[#1C2541] border border-[#D4AF37]/30 p-6 rounded-lg flex flex-col justify-between">
+
+                <div>
+
+                    <div class="text-3xl mb-3">𓆣</div>
+
+                    <h3 class="text-xl font-bold text-[#D4AF37] mb-2 antik-font">Hiyeroglif Çevirmeni</h3>
+
+                    <p class="text-sm text-[#F4F1DE]/70 mb-6">Metninizi Antik fonetik simgelerine dönüştürün.</p>
+
+                    <input type="text" id="hieroglyphInput" placeholder="Adınızı yazın (Örn: RA).." class="w-full px-4 py-2 rounded bg-[#0B132B] border border-[#D4AF37]/40 text-[#F4F1DE] focus:outline-none focus:border-[#D4AF37] mb-4">
+
+                    <button onclick="translateHieroglyph()" class="w-full py-2 bg-[#D4AF37] text-[#0B132B] font-bold rounded hover:bg-[#c19d30] transition">Çevir</button>
+
+                </div>
+
+                <div id="hieroglyphResult" class="mt-6 text-2xl text-[#D4AF37] tracking-widest text-center min-h-[40px]"></div>
+
+            </div>
+            <div class="bg-[#1C2541] border border-[#D4AF37]/30 p-6 rounded-lg flex flex-col justify-between text-center">
+               <div>
+
+                    <div class="text-3xl mb-3">⛏️</div>
+
+                    <h3 class="text-xl font-bold text-[#D4AF37] mb-2 antik-font">Kazı Simülasyonu</h3>
+
+                    <p class="text-sm text-[#F4F1DE]/70 mb-4">Toprağı temizleyerek altındaki antik kalıntıyı ortaya çıkar.</p>
+                 <div class="relative w-full h-36 bg-[#0B132B] rounded border border-[#D4AF37]/25 flex items-center justify-center overflow-hidden">
+
+                        <div class="absolute text-4xl">👑 🏺 🪷</div>
+
+                        <div id="dirtLayer" onclick="cleanDirt()" class="dirt-layer absolute inset-0 bg-[#8B5A2B] flex flex-col items-center justify-center cursor-pointer hover:bg-[#966332]">
+
+                            <span class="text-xs text-[#F4F1DE] font-bold">Toprağı Temizlemek İçin Tıkla</span>
+
+                            <span id="clickCount" class="text-xs text-[#D4AF37] mt-1">Kalan Toz: 5</span>
+
+                        </div>
+
+                    </div>
+
+                    <button onclick="resetDig()" class="mt-4 w-full py-2 bg-[#0B132B] border border-[#D4AF37]/40 text-[#D4AF37] text-sm rounded hover:bg-[#D4AF37] hover:text-[#0B132B] transition">Yeniden Kaz</button>
+
+                </div>
+            </div>
+      <div class="bg-[#1C2541] border border-[#D4AF37]/30 p-6 rounded-lg flex flex-col justify-between group">
+    <div>
+        <div class="text-3xl mb-3">🗿</div>
+        <h3 class="text-xl font-bold text-[#D4AF37] mb-2 antik-font">3D Eser İnceleme</h3>
+        <p class="text-sm text-[#F4F1DE]/70 mb-4">Antik Mısır eserlerini 360 derece dijital müze ortamında inceleyin.</p>
+    </div>
+
+    <a href="https://sketchfab.com/search?q=ancient+egypt&type=models" target="_blank" rel="noopener noreferrer" class="w-full h-40 rounded overflow-hidden border border-[#D4AF37]/20 bg-[#0B132B] flex flex-col items-center justify-center relative group-hover:border-[#D4AF37] transition cursor-pointer">
+        <span class="text-4xl mb-2 group-hover:scale-110 transition">🏛️</span>
+        <span class="text-xs font-bold text-[#D4AF37] tracking-wider uppercase">3D Müze Arşivine Git</span>
+        <span class="text-[10px] text-[#F4F1DE]/50 mt-1">(Sketchfab Koleksiyonu)</span>
+    </a>
+    
+    <span class="text-[10px] text-center text-[#F4F1DE]/40 mt-3">Tüm modelleri orijinal platformunda 360° keşfedin.</span>
+</div>
+</div>
+</section>
+
+    <section id="arkeoloji" class="py-24 px-8 max-w-6xl mx-auto border-b border-[#D4AF37]/10">
+
+        <span class="text-xs uppercase tracking-widest text-[#D4AF37] block text-center mb-2">Bölüm I</span>
+
+        <h2 class="text-3xl font-bold text-center text-[#D4AF37] mb-12 antik-font">Arkeoloji: Antik Mısır ve Kalıntılar</h2>
+
+           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20 p-6 rounded-lg overflow-hidden group">
+
+           <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/500px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg" 
+
+             alt="Tutankamon'un Altın Maskesi"
+
+             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <div class="p-6">
+
+            <h3 class="text-xl font-bold text-[#D4AF37]">Tutankamon'un Maskesi</h3>
+
+            <p class="text-sm text-[#F4F1DE]/70 mt-2">Yeni Krallık dönemine ait, firavunun öte yortakı yolculuğunu korumak için tasarlanmış saf altın maske.</p>
+
+        </div>
+
+    </div>
+
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20 p-6 rounded-lg overflow-hidden group">
+
+               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/960px-Rosetta_Stone.JPG?utm_source=tr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" 
+
+             alt="Rosetta Taşı"
+
+             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105">
+        <div class="p-6">
+
+            <h3 class="text-xl font-bold text-[#D4AF37]">Rosetta Taşı</h3>
+
+            <p class="text-sm text-[#F4F1DE]/70 mt-2">Mısır hiyerogliflerinin sırrını çözmemizi sağlayan, üç farklı yazıt içeren tarihi granodiyorit blok.</p>
+
+        </div>
+
+    </div>
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20 rounded-lg overflow-hidden group">
+
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Giza-pyramids.JPG/500px-Giza-pyramids.JPG?utm_source=tr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" 
+
+             alt="Gize Piramitleri"
+
+             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105">
+
+        <div class="p-6">
+
+            <h3 class="text-xl font-bold text-[#D4AF37]">Gize Piramitleri</h3>
+
+            <p class="text-sm text-[#F4F1DE]/70 mt-2">Eski Krallık döneminin mimari harikası, firavunların ebedi istirahatgahları.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+ </section>
+
+    <section id="antropoloji" class="py-24 px-8 max-w-6xl mx-auto border-b border-[#D4AF37]/10">
+
+        <span class="text-xs uppercase tracking-widest text-[#D4AF37] block text-center mb-2">Bölüm II</span>
+
+        <h2 class="text-3xl font-bold text-center text-[#D4AF37] mb-12 antik-font">Antropoloji: İnsan Toplumları ve Kültür</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20 p-6 rounded-lg">
+
+                <h3 class="text-xl font-bold text-[#D4AF37] mb-2">Antik Ritüeller ve Cenaze Gelenekleri</h3>
+
+                <p class="text-sm text-[#F4F1DE]/70">Antik Mısır'da mürdüm (mumyalama) kültürü, ölüm sonrası yaşama inanç ve toplumsal hiyerarşinin cenaze törenlerine yansıması üzerine sosyokültürel bir inceleme.</p>
+
+            </div>
+
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20 p-6 rounded-lg">
+
+                <h3 class="text-xl font-bold text-[#D4AF37] mb-2">Nil Vadisi'nde Toplumsal Yaşam</h3>
+
+                <p class="text-sm text-[#F4F1DE]/70">Nil nehrinin yıllık taşkınlarının tarım topluluklarının örgütlenmesine, iş bölümüne ve devlet yapısının kurulmasına olan antropolojik etkisi.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section id="paleontoloji" class="py-24 px-8 max-w-6xl mx-auto border-b border-[#D4AF37]/10">
+
+        <span class="text-xs uppercase tracking-widest text-[#D4AF37] block text-center mb-2">Bölüm III</span>
+
+        <h2 class="text-3xl font-bold text-center text-[#D4AF37] mb-12 antik-font">Paleontoloji: Yaşamın Tarih Öncesi İzleri</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20 rounded-lg overflow-hidden group">
+
+                <img src="https://geologyscience.com/wp-content/uploads/2024/10/Fossilization-Processes-1200x599.webp" 
+
+                 alt="Fosilleşme Süreci"
+
+                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <div class="p-6">
+
+                <h3 class="text-xl font-bold text-[#D4AF37]">Fosilleşme Süreci</h3>
+
+                <p class="text-sm text-[#F4F1DE]/70 mt-2">Milyonlarca yılda kemiklerin mineralleşerek günümüze kadar nasıl ulaştığının bilimsel açıklaması.</p>
+
+            </div>
+
+        </div>
+
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20  rounded-lg overflow-hidden group">
+
+                <img src="https://www.col.gen.tr/images/285x190/Sahra-Colu-12.webp" 
+
+                 alt="Sahra Çölü'nün Gizli Geçmişi"
+
+                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <div class="p-6">
+
+                <h3 class="text-xl font-bold text-[#D4AF37]">Sahra Çölü'nün Gizli Geçmişi</h3>
+
+                <p class="text-sm text-[#F4F1DE]/70 mt-2">Bugün kurak bir çöl olan Sahra'nın, geçmişte devasa nehir sistemlerine ve dinozor türlerine nasıl ev sahipliği yaptığı.</p>
+
+            </div>
+
+        </div>
+            <div class="bg-[#1C2541] border border-[#D4AF37]/20 rounded-lg overflow-hidden group">
+                <img src="https://media.medipol.com.tr/assets/s3fs-public/styles/max_witdh_1200/public/2025-11/polenin-faydalari.jpg.webp?itok=zxKVVgUr" 
+                 alt="Antik Flora ve Polen Analizi"
+                 class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="p-6">
+                <h3 class="text-xl font-bold text-[#D4AF37]">Antik Flora ve Polen Analizi</h3>
+                <p class="text-sm text-[#F4F1DE]/70 mt-2">Fosilleşmiş polenler sayesinde binlerce yıl önceki iklim ve bitki örtüsünün yeniden canlandırılması.</p>
+            </div>
+        </div>
+    </div>
+    </section>
+    <section id="evrim" class="py-24 px-8 max-w-4xl mx-auto border-b border-[#D4AF37]/10">
+       <span class="text-xs uppercase tracking-widest text-[#D4AF37] block text-center mb-2">Bölüm IV</span>
+        <h2 class="text-3xl font-bold text-center text-[#D4AF37] mb-12 antik-font">Evrim: Hayatın Ağacı ve Adaptasyon</h2>
+       <div class="border-l-2 border-[#D4AF37] pl-6 space-y-12">
+            <div>
+                <span class="text-xs uppercase tracking-widest text-[#D4AF37]">Doğal Seçilim</span>
+
+                <h3 class="text-2xl font-bold mt-1">Çevresel Baskılar ve Türlerin Uyumu</h3>
+
+                <p class="text-[#F4F1DE]/70 mt-2">Canlıların değişen çevre koşullarına karşı genetik çeşitlilik yoluyla hayatta kalma mekanizmaları.</p>
+
+            </div>
+
+            <div>
+
+                <span class="text-xs uppercase tracking-widest text-[#D4AF37]">Hominin Evrimi</span>
+
+                <h3 class="text-2xl font-bold mt-1">İnsanın Atalarından Günümüze Yürüyüşü</h3>
+
+                <p class="text-[#F4F1DE]/70 mt-2">Australopithecus'tan Homo sapiens'e uzanan süreçte iki ayak üzerinde yürüyüş (bipedalizm) ve beyin hacminin gelişimi.</p>
+            </div>
+        </div>
+    </section>
+    <section id="sorucevap" class="py-24 px-8 max-w-4xl mx-auto border-b border-[#D4AF37]/10">
+
+        <span class="text-xs uppercase tracking-widest text-[#D4AF37] block text-center mb-2">Bölüm V</span>
+
+        <h2 class="text-3xl font-bold text-center text-[#D4AF37] mb-12 antik-font">Soru & Cevap</h2>
+
+        <div class="space-y-6">
+
+            <div class="bg-[#1C2541] p-6 rounded-lg border border-[#D4AF37]/20">
+
+                <h3 class="text-lg font-bold text-[#D4AF37]">S: Piramitleri gerçekten köleler mi inşa etti?</h3>
+
+                <p class="text-sm text-[#F4F1DE]/80 mt-2">C: Modern arkeolojik kazılar, piramitleri inşa edenlerin köleler değil, düzenli maaş alan, dönemsel olarak zorunlu kamu hizmeti yürüten profesyonel işçiler ve zanaatkarlar olduğunu kanıtlamıştır.</p>
+
+            </div>
+
+            <div class="bg-[#1C2541] p-6 rounded-lg border border-[#D4AF37]/20">
+
+                <h3 class="text-lg font-bold text-[#D4AF37]">S: Hiyeroglifler sadece resim yazı mıydı?</h3>
+
+                <p class="text-sm text-[#F4F1DE]/80 mt-2">C: Hayır. Hem nesneleri temsil eden logogramları hem de sesleri (fonogramları) barındıran oldukça karmaşık ve gelişmiş bir yazı sistemidir.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section id="roportaj" class="py-24 px-8 max-w-4xl mx-auto">
+
+        <span class="text-xs uppercase tracking-widest text-[#D4AF37] block text-center mb-2">Bölüm VI</span>
+
+        <h2 class="text-3xl font-bold text-center text-[#D4AF37] mb-12 antik-font">Uzman Röportajları</h2>
+
+        <div class="bg-[#1C2541] border border-[#D4AF37]/30 p-8 rounded-lg">
+
+            <span class="text-xs text-[#D4AF37] font-bold">ÖZEL SÖYLEŞİ</span>
+
+            <h3 class="text-2xl font-bold text-[#F4F1DE] mt-1 mb-4">"Nil'in Kıyılarında Kayıp Bir Medeniyeti Yeniden Okumak"</h3>
+
+            <p class="text-sm text-[#F4F1DE]/70 italic mb-6">Konuk: Prof. Dr. Arkeolog Selim Demir ile Saha Notları Üzerine...</p>
+
+            <div class="space-y-4 text-sm text-[#F4F1DE]/90">
+
+                <p><strong>Soru:</strong> Sahada çalışırken sizi en çok heyecanlandıran keşif anı nedir?</p>
+
+                <p><strong>Cevap:</strong> Yıllar süren yüzey araştırmalarından sonra, ilk kez insan eli değmiş mühürlü bir kapı veya yazıtla karşılaşmak paha biçilemezdir. O an bin yıllık sessizliği ilk bozan siz olursunuz.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <footer class="py-8 text-center text-xs text-[#F4F1DE]/50 border-t border-[#D4AF37]/20">
+
+        <p>© 2026 Kökler Platformu. Tüm hakları saklıdır.</p>
+
+    </footer>
+    <script>
+
+        function translateHieroglyph() {
+
+            const inputField = document.getElementById('hieroglyphInput');
+
+            const res = document.getElementById('hieroglyphResult');
+
+            const val = inputField.value.trim();
+            if (val !== "") {
+
+                const symbols = ["𓃭", "𓆣", "𓋹", "𓊹", "𓁹", "𓃡", "𓆯"];
+
+                let converted = "";
+
+                for (let i = 0; i < val.length; i++) {
+
+                    converted += symbols[i % symbols.length] + " ";
+
+                }
+                res.innerHTML = converted + "<br><span class='text-xs text-[#F4F1DE]/60'>(" + val.toUpperCase() + ")</span>";
+
+            } else {
+
+                res.innerHTML = "Lütfen bir ifade girin.";
+
+            }
+
+        }
+        let clicksLeft = 5;
+        function cleanDirt() {
+
+           clicksLeft--;
+
+            const countEl = document.getElementById('clickCount');
+
+            const dirtLayer = document.getElementById('dirtLayer');
+            if (clicksLeft > 0) {
+
+                countEl.innerHTML = "Kalan Toz: " + clicksLeft;
+
+                dirtLayer.style.opacity = (clicksLeft * 0.2);
+
+            } else {
+
+                dirtLayer.style.opacity = "0";
+
+                dirtLayer.style.pointerEvents = "none";
+
+                countEl.innerHTML = "Tebrikler! Eser Bulundu!";
+
+            }
+
+        }
+
+        function resetDig() {
+
+            clicksLeft = 5;
+
+            const dirtLayer = document.getElementById('dirtLayer');
+
+            const countEl = document.getElementById('clickCount');
+
+            dirtLayer.style.opacity = "1";
+
+            dirtLayer.style.pointerEvents = "auto";
+
+            countEl.innerHTML = "Kalan Toz: 5";
+
+        }
+     document.getElementById('hieroglyphInput').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+        translateHieroglyph();
+    }
+});
+    </script>
+
+</body>
+
+</html> 
+
